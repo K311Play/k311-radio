@@ -9,7 +9,6 @@
 <link rel="icon" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <title>K311 RADIO — ALL MUSIC. ALL DAY.</title>
-
 <style>
 :root {
   color-scheme: dark;
@@ -19,9 +18,7 @@
   --panel: #141722;
   --muted: #969baa;
 }
-
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
   min-height: 100vh;
@@ -31,10 +28,8 @@ body {
   padding: 20px;
   font-family: Arial, sans-serif;
   color: white;
-  background:
-    radial-gradient(ellipse at 50% 15%, #333020 0%, #15151a 35%, #08090e 78%);
+  background: radial-gradient(ellipse at 50% 15%, #333020 0%, #15151a 35%, #08090e 78%);
 }
-
 main {
   width: min(100%, 440px);
   padding: 35px 25px 25px;
@@ -44,23 +39,44 @@ main {
   background: linear-gradient(160deg,#1b1c23,#10121a 75%);
   box-shadow: 0 25px 90px #000c, 0 0 35px #d9b76e12;
 }
-
 .logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   color: var(--gold-light);
   font-size: clamp(2.3rem, 10vw, 3.4rem);
   font-weight: 900;
-  letter-spacing: .09em;
+  letter-spacing: .055em;
+  line-height: .9;
   text-shadow: 0 0 25px #d9b76e40;
 }
-
+.logo-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .035em;
+  line-height: .9;
+}
+.radio-word {
+  display: block;
+  align-self: center;
+  margin-top: .12em;
+  margin-right: 0;
+  font-size: .42em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: .20em;
+  padding-left: .20em;
+  text-align: center;
+}
 .tagline {
   color: #c8b88f;
   font-size: .76rem;
   font-weight: bold;
   letter-spacing: .28em;
-  margin: 12px 0 30px;
+  margin: 18px 0 30px;
 }
-
 .art {
   height: 190px;
   border: 1px solid #d9b76e40;
@@ -71,19 +87,24 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    radial-gradient(circle at center,#45402d 0%,#23222a 40%,#10121a 100%);
+  background: radial-gradient(circle at center,#45402d 0%,#23222a 40%,#10121a 100%);
 }
-
-.art:before {
-  content: "K311";
+.art::before {
+  content: "";
   position: absolute;
-  font-size: 6rem;
-  font-weight: 900;
-  letter-spacing: .1em;
-  color: #d9b76e12;
+  inset: 0;
+  background-image: url("./fondo-k311.jpg");
+  background-size: cover;
+  background-position: center 38%;
+  opacity: .42;
+  filter: saturate(.78);
 }
-
+.art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #090b1266, #090b1220 50%, #090b1266);
+}
 .waves {
   display: flex;
   align-items: center;
@@ -91,27 +112,23 @@ main {
   height: 90px;
   z-index: 1;
 }
-
 .waves i {
   display: block;
   width: 5px;
   height: var(--h);
   border-radius: 10px;
   background: linear-gradient(to top,var(--gold),var(--gold-light));
-  box-shadow: 0 0 13px #d9b76e50;
+  box-shadow: 0 0 13px #d9b76e70;
   transform: scaleY(.35);
 }
-
 body.is-playing .waves i {
   animation: equalize .8s ease-in-out infinite alternate;
   animation-delay: var(--delay);
 }
-
 @keyframes equalize {
   from { transform: scaleY(.35); }
   to { transform: scaleY(1); }
 }
-
 .live {
   display: flex;
   align-items: center;
@@ -122,24 +139,13 @@ body.is-playing .waves i {
   font-weight: bold;
   letter-spacing: .2em;
 }
-
-.dot {
-  width: 9px;
-  height: 9px;
-  background: #777;
-  border-radius: 50%;
-}
-
+.dot { width: 9px; height: 9px; background: #777; border-radius: 50%; }
 .dot.on {
   background: #50e59a;
   box-shadow: 0 0 13px #50e59a;
   animation: pulse 1.4s infinite;
 }
-
-@keyframes pulse {
-  50% { opacity: .45; }
-}
-
+@keyframes pulse { 50% { opacity: .45; } }
 .play {
   width: 94px;
   height: 94px;
@@ -154,39 +160,28 @@ body.is-playing .waves i {
   box-shadow: 0 0 35px #d9b76e40;
   transition: transform .2s;
 }
-
 .play:active { transform: scale(.94); }
-
-.play:disabled {
-  opacity: .6;
-  cursor: wait;
+.play:disabled { opacity: .6; cursor: wait; }
+.play svg { width: 35px; height: 35px; fill: currentColor; }
+.senses {
+  margin: 0 auto 8px;
+  color: var(--gold-light);
+  font-size: .9rem;
+  font-style: italic;
+  letter-spacing: .025em;
 }
-
-.play svg {
-  width: 35px;
-  height: 35px;
-  fill: currentColor;
-}
-
 #status {
   min-height: 24px;
   color: #c4c4c4;
   font-size: .9rem;
 }
-
 .volume-title {
   color: var(--muted);
   font-size: .72rem;
   letter-spacing: .15em;
   margin-top: 25px;
 }
-
-.volume {
-  width: min(240px,85%);
-  margin: 12px auto;
-  accent-color: var(--gold);
-}
-
+.volume { width: min(240px,85%); margin: 12px auto; accent-color: var(--gold); }
 .install {
   display: none;
   margin: 18px auto 0;
@@ -198,13 +193,7 @@ body.is-playing .waves i {
   font-weight: bold;
   cursor: pointer;
 }
-
-.hint {
-  margin-top: 13px;
-  color: #858895;
-  font-size: .75rem;
-}
-
+.hint { margin-top: 13px; color: #858895; font-size: .75rem; }
 .footer {
   border-top: 1px solid #ffffff15;
   margin-top: 28px;
@@ -213,23 +202,25 @@ body.is-playing .waves i {
   font-size: .75rem;
   line-height: 1.8;
 }
-
-.footer strong {
-  color: var(--gold);
-  letter-spacing: .12em;
+.footer strong { color: var(--gold); letter-spacing: .12em; }
+@media (max-width: 360px) {
+  main { padding: 30px 18px 22px; }
+  .logo { font-size: clamp(2.1rem, 10vw, 2.7rem); }
+  .waves { gap: 5px; }
 }
-
 </style>
 </head>
-
 <body>
 <main>
-
-  <div class="logo">K311 RADIO</div>
+  <div class="logo" aria-label="K311 Radio">
+    <div class="logo-line">
+      <span>K311</span>
+    </div>
+    <span class="radio-word">RADIO</span>
+  </div>
   <div class="tagline">ALL MUSIC. ALL DAY.</div>
-
-  <div class="art">
-    <div class="waves">
+  <div class="art" aria-label="Fotografía de K311 RADIO con ecualizador">
+    <div class="waves" aria-hidden="true">
       <i style="--h:25px;--delay:-.2s"></i>
       <i style="--h:48px;--delay:-.6s"></i>
       <i style="--h:70px;--delay:-.3s"></i>
@@ -243,48 +234,29 @@ body.is-playing .waves i {
       <i style="--h:25px;--delay:-.6s"></i>
     </div>
   </div>
-
   <div class="live">
     <span class="dot" id="dot"></span>
     <span id="liveLabel">RADIO ONLINE</span>
   </div>
-
   <button class="play" id="play" aria-label="Reproducir K311 RADIO">
-    <svg id="playIcon" viewBox="0 0 24 24">
-      <path d="M8 5v14l11-7z"/>
-    </svg>
+    <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
   </button>
-
-  <div id="status" role="status" aria-live="polite">
-    Pulsa para escuchar K311 RADIO
-  </div>
-
+  <div class="senses">Pulsa aquí para despertar tus sentidos</div>
+  <div id="status" role="status" aria-live="polite">Pulsa para escuchar K311 RADIO</div>
   <div class="volume-title">CONTROL DE VOLUMEN</div>
-  <input class="volume" id="volume" type="range"
-    min="0" max="1" step="0.05" value="0.85"
-    aria-label="Volumen">
-
-  <button class="install" id="install">
-    INSTALAR K311 RADIO
-  </button>
-
-  <div class="hint" id="installHint">
-    Lleva K311 RADIO contigo.
-  </div>
-
+  <input class="volume" id="volume" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Volumen">
+  <button class="install" id="install">INSTALAR K311 RADIO</button>
+  <div class="hint" id="installHint">Lleva K311 RADIO contigo.</div>
   <div class="footer">
     <strong>ALL MUSIC. ALL DAY.</strong><br>
     Transmisión online · Centova Cast<br>
     © K311 RADIO
   </div>
-
   <audio id="audio" preload="none" playsinline></audio>
 </main>
-
 <script>
 (() => {
   const STREAM = "https://eu4.fastcast4u.com/proxy/k311music/stream";
-
   const audio = document.getElementById("audio");
   const play = document.getElementById("play");
   const icon = document.getElementById("playIcon");
@@ -293,19 +265,14 @@ body.is-playing .waves i {
   const label = document.getElementById("liveLabel");
   const install = document.getElementById("install");
   const hint = document.getElementById("installHint");
-
   let deferredPrompt = null;
-
   audio.src = STREAM;
   audio.volume = 0.85;
-
   document.getElementById("volume").addEventListener("input", e => {
     audio.volume = Number(e.target.value);
   });
-
   function setPlaying(on) {
     document.body.classList.toggle("is-playing", on);
-
     if (on) {
       icon.innerHTML = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
       play.setAttribute("aria-label", "Pausar K311 RADIO");
@@ -319,7 +286,6 @@ body.is-playing .waves i {
       label.textContent = "RADIO ONLINE";
     }
   }
-
   play.addEventListener("click", async () => {
     if (!audio.paused) {
       audio.pause();
@@ -327,62 +293,42 @@ body.is-playing .waves i {
       setPlaying(false);
       return;
     }
-
     play.disabled = true;
     status.textContent = "Conectando con K311 RADIO…";
-
     try {
       await audio.play();
     } catch (e) {
-      status.textContent =
-        "No se pudo conectar. Comprueba tu conexión e inténtalo otra vez.";
+      status.textContent = "No se pudo conectar. Comprueba tu conexión e inténtalo otra vez.";
       setPlaying(false);
     } finally {
       play.disabled = false;
     }
   });
-
   audio.addEventListener("playing", () => setPlaying(true));
-
   audio.addEventListener("pause", () => setPlaying(false));
-
-  audio.addEventListener("waiting", () => {
-    status.textContent = "Cargando transmisión…";
-  });
-
+  audio.addEventListener("waiting", () => { status.textContent = "Cargando transmisión…"; });
   audio.addEventListener("error", () => {
     status.textContent = "Error de conexión. Inténtalo de nuevo.";
     setPlaying(false);
   });
-
   window.addEventListener("beforeinstallprompt", e => {
     e.preventDefault();
     deferredPrompt = e;
     install.style.display = "inline-block";
   });
-
   install.addEventListener("click", async () => {
     if (!deferredPrompt) return;
-
     deferredPrompt.prompt();
     await deferredPrompt.userChoice;
     deferredPrompt = null;
     install.style.display = "none";
   });
-
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-
-  const isStandalone =
-    window.matchMedia("(display-mode: standalone)").matches ||
-    window.navigator.standalone;
-
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
   if (isIOS && !isStandalone) {
-    hint.textContent =
-      "En iPhone: Safari → Compartir → Añadir a pantalla de inicio.";
+    hint.textContent = "En iPhone: Safari → Compartir → Añadir a pantalla de inicio.";
   }
-
-  if ("serviceWorker" in navigator &&
-      location.protocol.startsWith("http")) {
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     });
