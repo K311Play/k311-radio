@@ -266,6 +266,25 @@ body.is-playing .waves i {
   const hint = document.getElementById("installHint");
   let deferredPrompt = null;
   audio.src = STREAM;
+  if ("mediaSession" in navigator) {
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: "K311 RADIO",
+    artist: "ALL MUSIC. ALL DAY.",
+    album: "K311 RADIO",
+    artwork: [
+      {
+        src: "./icons/icon-192.png",
+        sizes: "192x192",
+        type: "image/png"
+      },
+      {
+        src: "./icons/icon-512.png",
+        sizes: "512x512",
+        type: "image/png"
+      }
+    ]
+  });
+}
   audio.volume = 0.85;
   document.getElementById("volume").addEventListener("input", e => {
     audio.volume = Number(e.target.value);
